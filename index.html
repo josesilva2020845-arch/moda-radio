@@ -3,38 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rádio Anos 70 · 80 · 90</title>
-<meta name="description" content="Rádio online com os êxitos dos anos 70, 80 e 90, a tocar em direto, só áudio.">
+<title>Rádio Onda Retro — Anos 70 · 80 · 90</title>
+<meta name="description" content="Rádio Onda Retro: os êxitos dos anos 70, 80 e 90 em direto, só áudio.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<main class="cartao">
-  <p class="ao-vivo"><span class="ponto"></span> EM DIRETO · SÓ ÁUDIO</p>
-  <h1>Rádio<br>Anos 70 · 80 · 90</h1>
-  <p class="programa">Os êxitos das três décadas, a tocar como rádio online — sem vídeo.</p>
+<div class="fundo" aria-hidden="true">
+  <div class="sol"></div>
+  <div class="listras"></div>
+</div>
 
-  <section class="agora" aria-live="polite">
-    <p class="rotulo">Canal</p>
-    <h2 id="canal">Mix 70 · 80 · 90</h2>
-    <p id="estado" class="artista">Carrega em ouvir para começar.</p>
+<main class="cartao">
+  <header>
+    <p class="ao-vivo"><span class="ponto"></span> EM DIRETO · SÓ ÁUDIO
+      <span class="relogio" id="relogio">--:--</span></p>
+    <h1>Rádio<br><span class="nome">Onda Retro</span></h1>
+    <p class="slogan">Os êxitos dos anos 70, 80 e 90 — a música da tua vida, sem parar.</p>
+  </header>
+
+  <section class="palco">
+    <div class="disco" aria-hidden="true">
+      <div class="disco-centro"><span>OR</span></div>
+    </div>
+    <div class="agora" aria-live="polite">
+      <p class="rotulo">Estás a ouvir</p>
+      <h2 id="canal">Mix 70 · 80 · 90</h2>
+      <p id="estado" class="artista">Carrega em ouvir para começar.</p>
+      <div class="equalizador" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+      </div>
+    </div>
   </section>
 
   <div class="controlos">
     <button id="ouvir" type="button">▶ Ouvir em direto</button>
   </div>
-  <label class="volume">Volume
+  <label class="volume">🔊 Volume
     <input id="volume" type="range" min="0" max="100" value="85">
   </label>
 
   <section class="canais">
     <p class="rotulo">Escolhe a década</p>
     <div class="grelha-canais">
-      <button type="button" data-canal="mix" class="ativo">Mix<br>70·80·90</button>
-      <button type="button" data-canal="70">Anos<br>70</button>
-      <button type="button" data-canal="80">Anos<br>80</button>
-      <button type="button" data-canal="90">Anos<br>90</button>
+      <button type="button" data-canal="mix" class="ativo">
+        <strong>Mix</strong><small>70 · 80 · 90<br>o melhor das três</small>
+      </button>
+      <button type="button" data-canal="70">
+        <strong>70</strong><small>Anos 70<br>disco, rock e soul</small>
+      </button>
+      <button type="button" data-canal="80">
+        <strong>80</strong><small>Anos 80<br>pop e new wave</small>
+      </button>
+      <button type="button" data-canal="90">
+        <strong>90</strong><small>Anos 90<br>dance, rock e pop</small>
+      </button>
     </div>
     <button id="rotacao" type="button" class="rotacao">
       🔁 Rotação automática: 70 → 80 → 90 (30 min cada)
@@ -43,10 +69,9 @@
 
   <footer>
     <p>Emissão dos canais digitais da
-      <a href="https://m80.pt">M80 Rádio</a> (Bauer Media Audio Portugal),
-      a rádio portuguesa dos anos 70, 80 e 90. O som vem diretamente da
-      estação, que tem as licenças destas músicas — por isso toca em
-      direto, só áudio, sem abrir vídeo nenhum.</p>
+      <a href="https://m80.pt">M80 Rádio</a> (Bauer Media Audio Portugal).
+      O som vem diretamente da estação, que tem as licenças destas
+      músicas — por isso toca em direto, só áudio, sem vídeo.</p>
   </footer>
 </main>
 <audio id="audio" preload="none"></audio>
