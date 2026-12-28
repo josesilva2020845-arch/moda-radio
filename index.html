@@ -3,64 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rádio Online Automatizada</title>
-<meta name="description" content="Rádio online 24 horas, com grelha atualizada automaticamente todos os dias.">
+<title>Rádio Anos 70 · 80 · 90</title>
+<meta name="description" content="Rádio online com os êxitos dos anos 70, 80 e 90, a tocar em direto, só áudio.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main class="cartao">
-  <p class="ao-vivo"><span class="ponto"></span> EM DIRETO · 24 HORAS</p>
-  <h1>Rádio Online<br>Automatizada</h1>
-  <p id="programa" class="programa">A carregar a grelha…</p>
+  <p class="ao-vivo"><span class="ponto"></span> EM DIRETO · SÓ ÁUDIO</p>
+  <h1>Rádio<br>Anos 70 · 80 · 90</h1>
+  <p class="programa">Os êxitos das três décadas, a tocar como rádio online — sem vídeo.</p>
 
   <section class="agora" aria-live="polite">
-    <p class="rotulo">A tocar agora</p>
-    <h2 id="titulo">—</h2>
-    <p id="artista" class="artista">—</p>
-    <div class="barra"><div id="progresso"></div></div>
-    <p class="tempos"><span id="decorrido">0:00</span><span id="restante">-0:00</span></p>
+    <p class="rotulo">Canal</p>
+    <h2 id="canal">Mix 70 · 80 · 90</h2>
+    <p id="estado" class="artista">Carrega em ouvir para começar.</p>
   </section>
 
   <div class="controlos">
     <button id="ouvir" type="button">▶ Ouvir em direto</button>
-    <button id="direto" type="button" class="secundario" hidden>Voltar ao direto</button>
   </div>
   <label class="volume">Volume
     <input id="volume" type="range" min="0" max="100" value="85">
   </label>
 
-  <section class="seguinte">
-    <p class="rotulo">A seguir</p>
-    <ol id="proximas"></ol>
-  </section>
-
-  <section class="grelha">
-    <p class="rotulo">Grelha do dia</p>
-    <ul id="blocos"></ul>
-  </section>
-
-  <section class="decadas">
-    <p class="rotulo">Êxitos dos anos 70 · 80 · 90</p>
-    <p class="nota">As mais ouvidas dessas décadas — «Bohemian Rhapsody» e
-      «Dreams» (70), «Everywhere», «Africa» e «Billie Jean» (80),
-      «Wonderwall» e «Smells Like Teen Spirit» (90) — a tocar nos
-      leitores oficiais do YouTube, porque estes temas têm direitos de
-      autor e não podem ser alojados aqui sem licença.</p>
-    <div class="controlos decadas-botoes">
-      <button type="button" data-decada="70">Anos 70</button>
-      <button type="button" data-decada="80">Anos 80</button>
-      <button type="button" data-decada="90">Anos 90</button>
-      <button type="button" id="fechar-decada" class="secundario" hidden>Fechar</button>
+  <section class="canais">
+    <p class="rotulo">Escolhe a década</p>
+    <div class="grelha-canais">
+      <button type="button" data-canal="mix" class="ativo">Mix<br>70·80·90</button>
+      <button type="button" data-canal="70">Anos<br>70</button>
+      <button type="button" data-canal="80">Anos<br>80</button>
+      <button type="button" data-canal="90">Anos<br>90</button>
     </div>
-    <div id="video" class="video" hidden></div>
   </section>
 
   <footer>
-    <p id="atualizado"></p>
-    <p>Músicas de demonstração: Kevin MacLeod (incompetech.com),
-       licenciadas <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>.</p>
+    <p>Emissão dos canais digitais da
+      <a href="https://m80.pt">M80 Rádio</a> (Bauer Media Audio Portugal),
+      a rádio portuguesa dos anos 70, 80 e 90. O som vem diretamente da
+      estação, que tem as licenças destas músicas — por isso toca em
+      direto, só áudio, sem abrir vídeo nenhum.</p>
   </footer>
 </main>
 <audio id="audio" preload="none"></audio>
