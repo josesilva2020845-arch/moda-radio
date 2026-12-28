@@ -139,3 +139,23 @@ footer a{color:var(--amarelo)}
   .disco{flex-basis:96px; width:96px; height:96px}
   .grelha-canais{grid-template-columns:repeat(2,1fr)}
 }
+
+.extras{display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px; align-items:center}
+.extras button{
+  border-radius:99px; padding:10px 16px; font-weight:800; font-size:.9rem;
+  background:rgba(255,255,255,.07); color:var(--texto); border:1px solid var(--linha);
+}
+.extras button.ativo{background:linear-gradient(90deg,var(--amarelo),var(--laranja)); color:#2a0a1e; border-color:transparent}
+.temporizador span{color:var(--suave); font-size:.9rem}
+#procurar{
+  width:100%; margin-top:10px; padding:13px 16px; border-radius:14px;
+  border:1px solid var(--linha); background:rgba(255,255,255,.06);
+  color:var(--texto); font-size:1rem; font-family:inherit;
+}
+#procurar::placeholder{color:var(--suave)}
+.favoritos{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.favoritos button{
+  border-radius:99px; padding:9px 14px; font-weight:800; font-size:.88rem;
+  background:linear-gradient(90deg,var(--amarelo),var(--laranja));
+  color:#2a0a1e; border:0;
+}
