@@ -64,15 +64,53 @@ function parar() {
 
 $("ouvir").addEventListener("click", () => (aTocar ? parar() : tocar()));
 
+function selecionarCanal(codigo) {
+  canalAtual = codigo;
+  document.querySelectorAll("[data-canal]").forEach((b) =>
+    b.classList.toggle("ativo", b.dataset.canal === codigo));
+  $("canal").textContent = CANAIS[codigo].nome;
+  // Mudar de década começa logo a tocar, como numa rádio.
+  tocar();
+}
+
 document.querySelectorAll("[data-canal]").forEach((botao) => {
   botao.addEventListener("click", () => {
-    canalAtual = botao.dataset.canal;
-    document.querySelectorAll("[data-canal]").forEach((b) =>
-      b.classList.toggle("ativo", b === botao));
-    $("canal").textContent = CANAIS[canalAtual].nome;
-    // Mudar de década começa logo a tocar, como numa rádio.
-    tocar();
+    pararRotacao();
+    selecionarCanal(botao.dataset.canal);
   });
+});
+
+// Rotação automática: 70 → 80 → 90 → 70…, 30 minutos em cada década.
+// Os canais são emissões contínuas (não "acabam"), por isso a passagem
+// é por tempo.
+const ORDEM_ROTACAO = ["70", "80", "90"];
+const MINUTOS_POR_DECADA = 30;
+let temporizadorRotacao = null;
+
+function pararRotacao() {
+  if (temporizadorRotacao) clearInterval(temporizadorRotacao);
+  temporizadorRotacao = null;
+  $("rotacao").classList.remove("ativo");
+  $("rotacao").textContent =
+    "🔁 Rotação automática: 70 → 80 → 90 (30 min cada)";
+}
+
+$("rotacao").addEventListener("click", () => {
+  if (temporizadorRotacao) { pararRotacao(); return; }
+  selecionarCanal("70");
+  $("rotacao").classList.add("ativo");
+  $("rotacao").textContent =
+    "🔁 Rotação ligada: a seguir Anos 80 (toca para desligar)";
+  temporizadorRotacao = setInterval(() => {
+    const proxima = ORDEM_ROTACAO[
+      (ORDEM_ROTACAO.indexOf(canalAtual) + 1) % ORDEM_ROTACAO.length];
+    selecionarCanal(proxima);
+    const depois = ORDEM_ROTACAO[
+      (ORDEM_ROTACAO.indexOf(proxima) + 1) % ORDEM_ROTACAO.length];
+    $("rotacao").textContent =
+      "🔁 Rotação ligada: a seguir " + CANAIS[depois].nome +
+      " (toca para desligar)";
+  }, MINUTOS_POR_DECADA * 60 * 1000);
 });
 
 $("volume").addEventListener("input", (e) => { audio.volume = e.target.value / 100; });
