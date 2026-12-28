@@ -38,15 +38,17 @@ async function tocar() {
   try {
     await audio.play();
     aTocar = true;
+    document.body.classList.add("tocando");
     $("ouvir").textContent = "⏸ Pausar";
     mostrarEstado("A tocar em direto · " + canal.nome);
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: canal.nome, artist: "M80 Rádio", album: "Rádio Anos 70 · 80 · 90",
+        title: canal.nome, artist: "M80 Rádio", album: "Rádio Onda Retro",
       });
     }
   } catch (e) {
     aTocar = false;
+    document.body.classList.remove("tocando");
     $("ouvir").textContent = "▶ Ouvir em direto";
     mostrarEstado("Não foi possível ligar. Tenta outra vez daqui a pouco.");
   }
@@ -58,6 +60,7 @@ function parar() {
   audio.removeAttribute("src");
   audio.load();
   aTocar = false;
+  document.body.classList.remove("tocando");
   $("ouvir").textContent = "▶ Ouvir em direto";
   mostrarEstado("Em pausa. Carrega em ouvir para voltar ao direto.");
 }
@@ -124,3 +127,12 @@ audio.addEventListener("waiting", () => {
 audio.addEventListener("error", () => {
   if (aTocar) mostrarEstado("A emissão falhou. Carrega em ouvir para tentar de novo.");
 });
+
+// Relógio de Lisboa no topo.
+function atualizarRelogio() {
+  $("relogio").textContent = new Date().toLocaleTimeString("pt-PT", {
+    hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon",
+  });
+}
+atualizarRelogio();
+setInterval(atualizarRelogio, 20000);
