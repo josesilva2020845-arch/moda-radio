@@ -1,9 +1,21 @@
-# Rádio Online Automatizada
+# Rádio Anos 70 · 80 · 90
 
-Rádio online 24 horas, gratuita, alojada no GitHub Pages e automatizada
-com GitHub Actions. Sem servidor, sem mensalidades.
+Rádio online gratuita no GitHub Pages, só áudio, sem vídeo: um botão
+para ouvir em direto e quatro canais — Mix 70·80·90, Anos 70, Anos 80
+e Anos 90.
 
-## Como funciona
+A emissão é dos canais digitais da **M80 Rádio** (Bauer Media Audio
+Portugal), a estação portuguesa dos anos 70, 80 e 90, que tem as
+licenças destas músicas. O leitor liga-se diretamente ao stream da
+estação (`stream-icy.bauermedia.pt`); nada é alojado nem retransmitido
+por este repositório. O YouTube não serve para isto: as regras do
+leitor incorporado obrigam o vídeo a estar visível, por isso não dá
+para tocar só o áudio escondendo o vídeo.
+
+## Emissão própria (alternativa guardada)
+
+O repositório mantém também a base de uma emissão própria
+automatizada, para músicas próprias ou licenciadas em `musicas/`:
 
 O GitHub não mantém um servidor de streaming ligado 24/7 (cada job do
 Actions pára ao fim de 6 horas), por isso a emissão é **sincronizada pelo
@@ -39,12 +51,10 @@ pública. Não ponhas música comercial sem licença.
 
 ## Êxitos dos anos 70, 80 e 90
 
-A secção «Êxitos» do site toca as músicas mais ouvidas dessas décadas
-(«Bohemian Rhapsody», «Africa», «Billie Jean», «Wonderwall»…) através de
-playlists de vídeos oficiais incorporadas do YouTube. É a forma legal de
-as ter na rádio sem licença própria: os ficheiros não são alojados no
-repositório e a reprodução faz-se no leitor oficial, com publicidade.
-Para emissão contínua só com estes temas, seria preciso uma licença de
+Os canais do site são a emissão digital da M80 Rádio por década
+(Mix, 70s, 80s, 90s). É a forma legal de ter os êxitos a tocar em
+direto, só áudio, sem licença própria: quem emite e licencia é a
+estação. Uma emissão própria só com estes temas exigiria licença de
 emissão (em Portugal, SPA/PassMúsica) e um servidor de streaming.
 
 ## Limites do GitHub Pages
