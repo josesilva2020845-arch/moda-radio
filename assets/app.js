@@ -96,7 +96,7 @@ async function tocar() {
     mostrarEstado("A tocar em direto · " + canal.nome);
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: canal.nome, artist: canal.nome, album: "Rádio Onda Retro",
+        title: canal.nome, artist: canal.nome, album: "Moda Rádio",
       });
     }
   } catch (e) {
@@ -325,7 +325,7 @@ document.querySelectorAll("[data-minutos]").forEach((botao) => {
 // Partilhar a rádio.
 $("partilhar").addEventListener("click", async () => {
   const dados = {
-    title: "Rádio Onda Retro",
+    title: "Moda Rádio",
     text: "Ouve os êxitos dos anos 70, 80 e 90 em direto:",
     url: location.href,
   };
