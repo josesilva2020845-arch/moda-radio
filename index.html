@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rádio Online Automatizada</title>
+<meta name="description" content="Rádio online 24 horas, com grelha atualizada automaticamente todos os dias.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="cartao">
+  <p class="ao-vivo"><span class="ponto"></span> EM DIRETO · 24 HORAS</p>
+  <h1>Rádio Online<br>Automatizada</h1>
+  <p id="programa" class="programa">A carregar a grelha…</p>
+
+  <section class="agora" aria-live="polite">
+    <p class="rotulo">A tocar agora</p>
+    <h2 id="titulo">—</h2>
+    <p id="artista" class="artista">—</p>
+    <div class="barra"><div id="progresso"></div></div>
+    <p class="tempos"><span id="decorrido">0:00</span><span id="restante">-0:00</span></p>
+  </section>
+
+  <div class="controlos">
+    <button id="ouvir" type="button">▶ Ouvir em direto</button>
+    <button id="direto" type="button" class="secundario" hidden>Voltar ao direto</button>
+  </div>
+  <label class="volume">Volume
+    <input id="volume" type="range" min="0" max="100" value="85">
+  </label>
+
+  <section class="seguinte">
+    <p class="rotulo">A seguir</p>
+    <ol id="proximas"></ol>
+  </section>
+
+  <section class="grelha">
+    <p class="rotulo">Grelha do dia</p>
+    <ul id="blocos"></ul>
+  </section>
+
+  <footer>
+    <p id="atualizado"></p>
+    <p>Músicas de demonstração: Kevin MacLeod (incompetech.com),
+       licenciadas <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">CC BY 4.0</a>.</p>
+  </footer>
+</main>
+<audio id="audio" preload="none"></audio>
+<script src="assets/app.js"></script>
+</body>
+</html>
