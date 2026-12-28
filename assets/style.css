@@ -159,3 +159,10 @@ footer a{color:var(--amarelo)}
   background:linear-gradient(90deg,var(--amarelo),var(--laranja));
   color:#2a0a1e; border:0;
 }
+
+/* Modo carro: alvos grandes, texto maior. */
+body.modo-carro button { min-height: 64px; font-size: 1.15rem; }
+body.modo-carro #ouvir { min-height: 96px; font-size: 1.5rem; }
+body.modo-carro .grelha-estacoes button,
+body.modo-carro .decadas button { padding: 1.1rem 0.6rem; }
+body.modo-carro input[type="search"] { min-height: 56px; font-size: 1.1rem; }
