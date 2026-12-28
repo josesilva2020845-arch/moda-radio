@@ -32,6 +32,10 @@ function mostrarEstado(texto) {
 }
 
 async function tocar() {
+  // Pára o YouTube para não tocarem os dois ao mesmo tempo.
+  if (typeof leitorYT !== "undefined" && leitorYT && leitorYT.pauseVideo) {
+    try { leitorYT.pauseVideo(); } catch (e) { /* leitor ainda a carregar */ }
+  }
   const canal = CANAIS[canalAtual];
   if (audio.src !== canal.url) audio.src = canal.url;
   mostrarEstado("A ligar à emissão…");
@@ -136,3 +140,57 @@ function atualizarRelogio() {
 }
 atualizarRelogio();
 setInterval(atualizarRelogio, 20000);
+
+// Êxitos do YouTube por década: playlists oficiais incorporadas.
+// O leitor fica visível (regras do YouTube: mínimo 200x200, sem esconder
+// nem tapar), mas toca aqui na página, música atrás de música, sem
+// abrir o YouTube.
+const PLAYLISTS_YOUTUBE = {
+  "70": "PLzpDKuIv-olmsyNsFU8Ru9wwuxKg3Iboq",
+  "80": "PL_UYcRGlLHgNWbDUVld4HzpB2qeE3PY6G",
+  "90": "PLYVjGTi85afou-GAHkhC6OgU7Merg0G0B",
+};
+let leitorYT = null;
+let apiYTPronta = false;
+let anoPendente = null;
+
+window.onYouTubeIframeAPIReady = () => {
+  apiYTPronta = true;
+  if (anoPendente) tocarYoutube(anoPendente);
+};
+
+function carregarApiYoutube() {
+  if (document.getElementById("api-youtube")) return;
+  const script = document.createElement("script");
+  script.id = "api-youtube";
+  script.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(script);
+}
+
+function tocarYoutube(ano) {
+  // Pára a M80 para não tocarem as duas ao mesmo tempo.
+  if (aTocar) parar();
+  const caixa = $("leitor-youtube");
+  caixa.hidden = false;
+  document.querySelectorAll("[data-ano]").forEach((b) =>
+    b.classList.toggle("ativo", b.dataset.ano === ano));
+  if (!apiYTPronta) { anoPendente = ano; carregarApiYoutube(); return; }
+  anoPendente = null;
+  if (!leitorYT) {
+    const alvo = document.createElement("div");
+    caixa.appendChild(alvo);
+    leitorYT = new YT.Player(alvo, {
+      width: "100%", height: "300",
+      playerVars: { listType: "playlist", list: PLAYLISTS_YOUTUBE[ano],
+                    autoplay: 1, rel: 0 },
+    });
+  } else {
+    leitorYT.loadPlaylist({ listType: "playlist", list: PLAYLISTS_YOUTUBE[ano] });
+  }
+  mostrarEstado("A tocar êxitos dos Anos " + ano + " (YouTube)");
+  $("canal").textContent = "Êxitos Anos " + ano;
+}
+
+document.querySelectorAll("[data-ano]").forEach((botao) => {
+  botao.addEventListener("click", () => tocarYoutube(botao.dataset.ano));
+});
