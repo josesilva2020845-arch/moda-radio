@@ -69,6 +69,18 @@ const CANAIS = {
     nome: "RFM Oceano Pacífico",
     url: "https://23543.live.streamtheworld.com/OCEANPACIFICAAC.aac",
   },
+  "rock": {
+    nome: "M80 Rock",
+    url: "https://stream-icy.bauermedia.pt/m80rock.aac",
+  },
+  "pop": {
+    nome: "M80 Pop",
+    url: "https://stream-icy.bauermedia.pt/m80pop.aac",
+  },
+  "soul": {
+    nome: "M80 Soul",
+    url: "https://stream-icy.bauermedia.pt/m80soul.aac",
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -144,10 +156,14 @@ document.querySelectorAll("[data-canal]").forEach((botao) => {
 const ORDEM_ROTACAO = ["70", "80", "90"];
 const MINUTOS_POR_DECADA = 30;
 let temporizadorRotacao = null;
+let fimDecadaRotacao = 0;
+let contagemRotacao = null;
 
 function pararRotacao() {
   if (temporizadorRotacao) clearInterval(temporizadorRotacao);
+  if (contagemRotacao) clearInterval(contagemRotacao);
   temporizadorRotacao = null;
+  contagemRotacao = null;
   $("rotacao").classList.remove("ativo");
   $("rotacao").textContent =
     "🔁 Rotação automática: 70 → 80 → 90 (30 min cada)";
@@ -157,17 +173,22 @@ $("rotacao").addEventListener("click", () => {
   if (temporizadorRotacao) { pararRotacao(); return; }
   selecionarCanal("70");
   $("rotacao").classList.add("ativo");
-  $("rotacao").textContent =
-    "🔁 Rotação ligada: a seguir Anos 80 (toca para desligar)";
+  fimDecadaRotacao = Date.now() + MINUTOS_POR_DECADA * 60 * 1000;
+  const mostrarContagem = () => {
+    const restantes = Math.max(0, Math.ceil((fimDecadaRotacao - Date.now()) / 60000));
+    const proxima = ORDEM_ROTACAO[
+      (ORDEM_ROTACAO.indexOf(canalAtual) + 1) % ORDEM_ROTACAO.length];
+    $("rotacao").textContent =
+      "🔁 Rotação ligada: " + CANAIS[canalAtual].nome + " · a seguir " +
+      CANAIS[proxima].nome + " em " + restantes + " min (toca para desligar)";
+  };
+  mostrarContagem();
+  contagemRotacao = setInterval(mostrarContagem, 20000);
   temporizadorRotacao = setInterval(() => {
     const proxima = ORDEM_ROTACAO[
       (ORDEM_ROTACAO.indexOf(canalAtual) + 1) % ORDEM_ROTACAO.length];
     selecionarCanal(proxima);
-    const depois = ORDEM_ROTACAO[
-      (ORDEM_ROTACAO.indexOf(proxima) + 1) % ORDEM_ROTACAO.length];
-    $("rotacao").textContent =
-      "🔁 Rotação ligada: a seguir " + CANAIS[depois].nome +
-      " (toca para desligar)";
+    fimDecadaRotacao = Date.now() + MINUTOS_POR_DECADA * 60 * 1000;
   }, MINUTOS_POR_DECADA * 60 * 1000);
 });
 
@@ -337,3 +358,22 @@ $("partilhar").addEventListener("click", async () => {
     }
   } catch (e) { /* partilha cancelada */ }
 });
+
+// Surpreende-me: estação ao acaso.
+$("aleatorio").addEventListener("click", () => {
+  const codigos = Object.keys(CANAIS).filter((c) => c !== canalAtual);
+  pararRotacao();
+  selecionarCanal(codigos[Math.floor(Math.random() * codigos.length)]);
+});
+
+// Modo carro: botões grandes para tocar sem olhar muito.
+function aplicarModoCarro(ligado) {
+  document.body.classList.toggle("modo-carro", ligado);
+  $("modo-carro").textContent = ligado ? "🚗 Modo carro ligado" : "🚗 Modo carro";
+  try { localStorage.setItem("moda-radio-modo-carro", ligado ? "1" : "0"); } catch (e) {}
+}
+$("modo-carro").addEventListener("click", () =>
+  aplicarModoCarro(!document.body.classList.contains("modo-carro")));
+try {
+  if (localStorage.getItem("moda-radio-modo-carro") === "1") aplicarModoCarro(true);
+} catch (e) {}
