@@ -241,6 +241,7 @@ const PLAYLISTS_YOUTUBE = {
 let leitorYT = null;
 let apiYTPronta = false;
 let anoPendente = null;
+let embaralharPendente = false;
 
 window.onYouTubeIframeAPIReady = () => {
   apiYTPronta = true;
@@ -264,6 +265,7 @@ function tocarYoutube(ano) {
     b.classList.toggle("ativo", b.dataset.ano === ano));
   if (!apiYTPronta) { anoPendente = ano; carregarApiYoutube(); return; }
   anoPendente = null;
+  embaralharPendente = true;
   if (!leitorYT) {
     const alvo = document.createElement("div");
     caixa.appendChild(alvo);
@@ -271,6 +273,20 @@ function tocarYoutube(ano) {
       width: "100%", height: "300",
       playerVars: { listType: "playlist", list: PLAYLISTS_YOUTUBE[ano],
                     autoplay: 1, rel: 0 },
+      events: {
+        // Baralha a playlist para não começar sempre na mesma música:
+        // mal a primeira começa, salta para uma ao acaso e segue baralhada.
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING && embaralharPendente) {
+            embaralharPendente = false;
+            try {
+              leitorYT.setShuffle(true);
+              leitorYT.setLoop(true);
+              leitorYT.nextVideo();
+            } catch (err) { /* playlist ainda a carregar */ }
+          }
+        },
+      },
     });
   } else {
     leitorYT.loadPlaylist({ listType: "playlist", list: PLAYLISTS_YOUTUBE[ano] });
