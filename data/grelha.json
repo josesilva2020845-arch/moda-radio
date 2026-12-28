@@ -1,0 +1,34 @@
+{
+  "blocos": [
+    {
+      "nome": "Madrugada Calma",
+      "inicio": 0,
+      "fim": 6,
+      "descricao": "música ambiente para a noite"
+    },
+    {
+      "nome": "Manhã em Direto",
+      "inicio": 6,
+      "fim": 10,
+      "descricao": "para começar o dia"
+    },
+    {
+      "nome": "Meio-Dia",
+      "inicio": 10,
+      "fim": 14,
+      "descricao": "ritmo leve ao almoço"
+    },
+    {
+      "nome": "Tarde Sonora",
+      "inicio": 14,
+      "fim": 19,
+      "descricao": "companhia para a tarde"
+    },
+    {
+      "nome": "Noite em Direto",
+      "inicio": 19,
+      "fim": 0,
+      "descricao": "o melhor da noite"
+    }
+  ]
+}
