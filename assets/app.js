@@ -20,6 +20,43 @@ const CANAIS = {
     nome: "Anos 90",
     url: "https://stream-icy.bauermedia.pt/m8090.aac",
   },
+  // Outras estações portuguesas (emissão direta de cada estação).
+  "comercial": {
+    nome: "Rádio Comercial",
+    url: "https://stream-hls.bauermedia.pt/comercial.aac/playlist.m3u8",
+  },
+  "rfm": {
+    nome: "RFM",
+    url: "https://23603.live.streamtheworld.com/RFMAAC.aac",
+  },
+  "renascenca": {
+    nome: "Renascença",
+    url: "https://22593.live.streamtheworld.com/RADIO_RENASCENCAAAC.aac",
+  },
+  "cidade": {
+    nome: "Cidade FM",
+    url: "https://stream-icy.rayo.pt/cidade.aac",
+  },
+  "smooth": {
+    nome: "Smooth FM",
+    url: "https://stream-icy.bauermedia.pt/smooth.aac",
+  },
+  "tsf": {
+    nome: "TSF",
+    url: "https://directo.tsf.pt/tsfdirecto.mp3",
+  },
+  "baladas": {
+    nome: "M80 Baladas",
+    url: "https://stream-icy.bauermedia.pt/m80ballads.aac",
+  },
+  "dance": {
+    nome: "M80 Dance",
+    url: "https://stream-icy.bauermedia.pt/m80dance.aac",
+  },
+  "disco": {
+    nome: "M80 Disco",
+    url: "https://stream-icy.rayo.pt/m80disco.aac",
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -47,7 +84,7 @@ async function tocar() {
     mostrarEstado("A tocar em direto · " + canal.nome);
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: canal.nome, artist: "M80 Rádio", album: "Rádio Onda Retro",
+        title: canal.nome, artist: canal.nome, album: "Rádio Onda Retro",
       });
     }
   } catch (e) {
