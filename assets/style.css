@@ -39,5 +39,11 @@ button:active{transform:scale(.98)}
 .grelha-canais button.ativo{
   background:var(--destaque); color:#1c1503; border-color:var(--destaque);
 }
+.rotacao{
+  width:100%; margin-top:12px; border-radius:16px; padding:14px;
+  background:transparent; color:var(--texto); border:1px dashed var(--linha);
+  font-size:.95rem;
+}
+.rotacao.ativo{background:var(--destaque); color:#1c1503; border:1px solid var(--destaque)}
 footer{margin-top:24px; color:var(--suave); font-size:.82rem; line-height:1.5}
 footer a{color:var(--destaque)}
