@@ -42,6 +42,17 @@
   <div class="controlos">
     <button id="ouvir" type="button">▶ Ouvir em direto</button>
   </div>
+  <div class="extras">
+    <button id="favorito" type="button">⭐ Guardar nos favoritos</button>
+    <button id="partilhar" type="button">↗ Partilhar</button>
+  </div>
+  <div class="extras temporizador">
+    <span>🌙 Desligar daqui a:</span>
+    <button type="button" data-minutos="15">15 min</button>
+    <button type="button" data-minutos="30">30 min</button>
+    <button type="button" data-minutos="60">1 hora</button>
+    <button type="button" data-minutos="0">Não</button>
+  </div>
   <label class="volume">🔊 Volume
     <input id="volume" type="range" min="0" max="100" value="85">
   </label>
@@ -69,6 +80,8 @@
 
   <section class="estacoes">
     <p class="rotulo">Escolhe uma estação</p>
+    <input id="procurar" type="search" placeholder="🔎 Procurar estação…" aria-label="Procurar estação">
+    <div id="favoritos" class="favoritos" hidden></div>
     <div class="grelha-estacoes">
       <button type="button" data-canal="comercial">Rádio Comercial</button>
       <button type="button" data-canal="rfm">RFM</button>
@@ -79,6 +92,9 @@
       <button type="button" data-canal="baladas">M80 Baladas</button>
       <button type="button" data-canal="dance">M80 Dance</button>
       <button type="button" data-canal="disco">M80 Disco</button>
+      <button type="button" data-canal="antena1">Antena 1</button>
+      <button type="button" data-canal="antena3">Antena 3</button>
+      <button type="button" data-canal="oceano">Oceano Pacífico</button>
     </div>
   </section>
 
@@ -101,6 +117,9 @@
       <a href="https://m80.pt">M80 Rádio</a> (Bauer Media Audio Portugal).
       O som vem diretamente da estação, que tem as licenças destas
       músicas — por isso toca em direto, só áudio, sem vídeo.</p>
+    <p>📱 No iPhone: Partilhar → «Adicionar ao ecrã principal» e a rádio
+      fica como uma app. No carro, liga o iPhone por Bluetooth ou CarPlay
+      e o som sai nas colunas do Audi.</p>
   </footer>
 </main>
 <audio id="audio" preload="none"></audio>
