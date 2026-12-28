@@ -108,6 +108,16 @@ button{cursor:pointer; font-family:inherit}
   background:linear-gradient(90deg,var(--amarelo),var(--laranja));
   color:#2a0a1e; border:1px solid transparent;
 }
+.estacoes{margin-top:24px; border-top:1px solid var(--linha); padding-top:18px}
+.grelha-estacoes{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px}
+.grelha-estacoes button{
+  border-radius:16px; padding:14px 6px; font-weight:800; font-size:.92rem;
+  background:rgba(255,255,255,.05); color:var(--texto); border:1px solid var(--linha);
+}
+.grelha-estacoes button.ativo{
+  background:linear-gradient(160deg,var(--laranja),var(--rosa));
+  color:#fff; border-color:transparent;
+}
 .youtube{margin-top:24px; border-top:1px solid var(--linha); padding-top:18px}
 .grelha-anos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px}
 .grelha-anos button{
