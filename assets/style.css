@@ -1,49 +1,119 @@
 :root{
-  --fundo:#10131c; --cartao:#1a1f2e; --texto:#f4f6fb; --suave:#a7b0c4;
-  --destaque:#ffb020; --vermelho:#ff4655; --linha:#2b3247;
+  --fundo:#160b2e; --cartao:rgba(28,16,52,.82); --texto:#fdf7ee;
+  --suave:#c9b8e8; --laranja:#ff8a3d; --rosa:#ff3d7e; --amarelo:#ffc93d;
+  --roxo:#7b2ff7; --linha:rgba(255,255,255,.14);
 }
 *{box-sizing:border-box}
 body{
   margin:0; min-height:100vh; display:grid; place-items:center; padding:20px;
-  background:radial-gradient(900px 600px at 50% -10%,#2a3350,var(--fundo));
+  background:linear-gradient(180deg,#2b0a4a 0%,#57104e 45%,#a51c4f 75%,#e8542f 130%);
   color:var(--texto); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+.fundo{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+.sol{
+  position:absolute; left:50%; bottom:8vh; width:min(72vw,560px); aspect-ratio:1;
+  transform:translateX(-50%); border-radius:50%;
+  background:linear-gradient(180deg,var(--amarelo),var(--laranja) 55%,var(--rosa));
+  opacity:.5; filter:blur(1px);
+}
+.listras{
+  position:absolute; left:0; right:0; bottom:0; height:38vh;
+  background:repeating-linear-gradient(180deg,transparent 0 26px,rgba(22,11,46,.85) 26px 34px);
 }
 .cartao{
-  width:min(560px,100%); background:var(--cartao); border:1px solid var(--linha);
-  border-radius:24px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,.45);
+  position:relative; width:min(600px,100%); background:var(--cartao);
+  border:1px solid var(--linha); border-radius:28px; padding:30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55); backdrop-filter:blur(14px);
 }
-.ao-vivo{margin:0; letter-spacing:.14em; font-size:.78rem; font-weight:700; color:var(--suave)}
-.ponto{display:inline-block; width:9px; height:9px; border-radius:50%;
-  background:var(--vermelho); margin-right:6px; animation:pulsar 1.6s infinite}
-@keyframes pulsar{50%{opacity:.25}}
-h1{margin:10px 0 4px; font-size:2.2rem; line-height:1.08}
-.programa{margin:0 0 22px; color:var(--destaque); font-weight:600}
-.rotulo{margin:0 0 6px; font-size:.75rem; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--suave)}
-.agora h2{margin:0; font-size:1.45rem}
-.artista{margin:2px 0 0; color:var(--suave)}
-.controlos{display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 14px}
-button{
-  border:0; border-radius:99px; padding:14px 24px; font-size:1rem; font-weight:700;
-  background:var(--destaque); color:#1c1503; cursor:pointer;
+.ao-vivo{
+  margin:0; letter-spacing:.16em; font-size:.75rem; font-weight:800; color:var(--suave);
+  display:flex; align-items:center; gap:6px;
 }
-button:active{transform:scale(.98)}
-.volume{display:flex; align-items:center; gap:12px; color:var(--suave); font-size:.9rem}
-.volume input{flex:1; accent-color:var(--destaque)}
-.canais{margin-top:24px; border-top:1px solid var(--linha); padding-top:16px}
+.ponto{width:9px; height:9px; border-radius:50%; background:#ff4655;
+  animation:pulsar 1.6s infinite}
+@keyframes pulsar{50%{opacity:.2}}
+.relogio{margin-left:auto; letter-spacing:.08em; color:var(--amarelo); font-size:.9rem}
+h1{margin:12px 0 6px; font-size:2.6rem; line-height:1.02; letter-spacing:-.01em}
+h1 .nome{
+  background:linear-gradient(90deg,var(--amarelo),var(--laranja),var(--rosa));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  font-size:3.1rem; font-weight:900;
+}
+.slogan{margin:0 0 24px; color:var(--suave); font-size:1.02rem}
+.palco{display:flex; gap:22px; align-items:center}
+.disco{
+  flex:0 0 128px; width:128px; height:128px; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 30%, rgba(255,255,255,.06) 31% 32%, transparent 33%),
+    repeating-radial-gradient(circle at 50% 50%, #111 0 2px, #1e1e26 2px 4px);
+  border:2px solid rgba(255,255,255,.18);
+  display:grid; place-items:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.6);
+}
+.disco-centro{
+  width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--laranja),var(--rosa));
+  font-weight:900; font-size:.85rem; letter-spacing:.05em; color:#fff;
+  border:3px solid #160b2e;
+}
+body.tocando .disco{animation:girar 3.2s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.rotulo{margin:0 0 6px; font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--suave); font-weight:700}
+.agora h2{margin:0; font-size:1.6rem}
+.artista{margin:3px 0 0; color:var(--suave)}
+.equalizador{display:flex; gap:3px; align-items:flex-end; height:26px; margin-top:12px}
+.equalizador span{
+  width:5px; height:6px; border-radius:3px;
+  background:linear-gradient(180deg,var(--amarelo),var(--rosa));
+}
+body.tocando .equalizador span{animation:dancar .9s ease-in-out infinite alternate}
+.equalizador span:nth-child(2n){animation-delay:.15s}
+.equalizador span:nth-child(3n){animation-delay:.3s}
+.equalizador span:nth-child(4n){animation-delay:.45s}
+@keyframes dancar{from{height:5px}to{height:25px}}
+.controlos{margin:24px 0 14px}
+button{cursor:pointer; font-family:inherit}
+#ouvir{
+  width:100%; border:0; border-radius:99px; padding:17px 24px;
+  font-size:1.12rem; font-weight:900; color:#2a0a1e;
+  background:linear-gradient(90deg,var(--amarelo),var(--laranja),var(--rosa));
+  box-shadow:0 12px 30px rgba(255,61,126,.35);
+}
+#ouvir:active{transform:scale(.985)}
+.volume{display:flex; align-items:center; gap:12px; color:var(--suave); font-size:.92rem}
+.volume input{flex:1; accent-color:var(--laranja)}
+.canais{margin-top:24px; border-top:1px solid var(--linha); padding-top:18px}
 .grelha-canais{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px}
 .grelha-canais button{
-  border-radius:16px; padding:16px 6px; line-height:1.25;
-  background:transparent; color:var(--texto); border:1px solid var(--linha);
+  border-radius:18px; padding:16px 6px 14px; line-height:1.3;
+  background:rgba(255,255,255,.05); color:var(--texto);
+  border:1px solid var(--linha);
 }
+.grelha-canais button strong{display:block; font-size:1.55rem; font-weight:900}
+.grelha-canais button small{color:var(--suave); font-size:.72rem; line-height:1.35}
 .grelha-canais button.ativo{
-  background:var(--destaque); color:#1c1503; border-color:var(--destaque);
+  background:linear-gradient(160deg,var(--laranja),var(--rosa));
+  border-color:transparent; color:#fff;
+  box-shadow:0 10px 24px rgba(255,61,126,.35);
 }
+.grelha-canais button.ativo small{color:rgba(255,255,255,.85)}
 .rotacao{
   width:100%; margin-top:12px; border-radius:16px; padding:14px;
   background:transparent; color:var(--texto); border:1px dashed var(--linha);
-  font-size:.95rem;
+  font-size:.95rem; font-weight:700;
 }
-.rotacao.ativo{background:var(--destaque); color:#1c1503; border:1px solid var(--destaque)}
-footer{margin-top:24px; color:var(--suave); font-size:.82rem; line-height:1.5}
-footer a{color:var(--destaque)}
+.rotacao.ativo{
+  background:linear-gradient(90deg,var(--amarelo),var(--laranja));
+  color:#2a0a1e; border:1px solid transparent;
+}
+footer{margin-top:22px; color:var(--suave); font-size:.8rem; line-height:1.55}
+footer a{color:var(--amarelo)}
+@media (max-width:480px){
+  .cartao{padding:22px}
+  h1{font-size:2.1rem} h1 .nome{font-size:2.45rem}
+  .palco{gap:16px}
+  .disco{flex-basis:96px; width:96px; height:96px}
+  .grelha-canais{grid-template-columns:repeat(2,1fr)}
+}
