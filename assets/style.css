@@ -108,6 +108,18 @@ button{cursor:pointer; font-family:inherit}
   background:linear-gradient(90deg,var(--amarelo),var(--laranja));
   color:#2a0a1e; border:1px solid transparent;
 }
+.youtube{margin-top:24px; border-top:1px solid var(--linha); padding-top:18px}
+.grelha-anos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px}
+.grelha-anos button{
+  border-radius:16px; padding:14px 6px; font-weight:800; font-size:.98rem;
+  background:rgba(255,255,255,.05); color:var(--texto); border:1px solid var(--linha);
+}
+.grelha-anos button.ativo{
+  background:linear-gradient(160deg,#ff3d3d,#c40000); color:#fff; border-color:transparent;
+}
+.leitor-youtube{margin-top:14px; border-radius:16px; overflow:hidden; background:#000}
+.leitor-youtube iframe{display:block; width:100%; height:300px; border:0}
+.nota-youtube{color:var(--suave); font-size:.8rem; line-height:1.55; margin:10px 0 0}
 footer{margin-top:22px; color:var(--suave); font-size:.8rem; line-height:1.55}
 footer a{color:var(--amarelo)}
 @media (max-width:480px){
