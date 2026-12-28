@@ -130,3 +130,34 @@ audio.addEventListener("error", () => {
 });
 
 arrancar().catch(() => { $("programa").textContent = "Erro a carregar a grelha."; });
+
+// Êxitos 70/80/90: playlists de vídeos oficiais incorporadas do YouTube.
+// Estes temas têm direitos de autor, por isso não são alojados no
+// repositório — tocam no leitor oficial, com a publicidade do YouTube.
+const PLAYLISTS_DECADA = {
+  "70": "PLzpDKuIv-olmsyNsFU8Ru9wwuxKg3Iboq",
+  "80": "PL_UYcRGlLHgNWbDUVld4HzpB2qeE3PY6G",
+  "90": "PLYVjGTi85afou-GAHkhC6OgU7Merg0G0B",
+};
+
+function fecharDecada() {
+  $("video").hidden = true;
+  $("video").innerHTML = "";
+  $("fechar-decada").hidden = true;
+}
+
+document.querySelectorAll("[data-decada]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    // Pára a emissão da rádio para não tocar por cima dos êxitos.
+    if (aTocar) ouvir();
+    const lista = PLAYLISTS_DECADA[botao.dataset.decada];
+    $("video").innerHTML =
+      `<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${lista}&autoplay=1&rel=0" ` +
+      `title="Êxitos dos anos ${botao.dataset.decada}" ` +
+      `allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    $("video").hidden = false;
+    $("fechar-decada").hidden = false;
+    $("video").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+$("fechar-decada").addEventListener("click", fecharDecada);
