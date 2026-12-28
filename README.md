@@ -37,6 +37,16 @@ Sem músicas tuas, toca a demonstração legal: Kevin MacLeod
 **Direitos de autor:** só emitas músicas tuas ou licenciadas para emissão
 pública. Não ponhas música comercial sem licença.
 
+## Êxitos dos anos 70, 80 e 90
+
+A secção «Êxitos» do site toca as músicas mais ouvidas dessas décadas
+(«Bohemian Rhapsody», «Africa», «Billie Jean», «Wonderwall»…) através de
+playlists de vídeos oficiais incorporadas do YouTube. É a forma legal de
+as ter na rádio sem licença própria: os ficheiros não são alojados no
+repositório e a reprodução faz-se no leitor oficial, com publicidade.
+Para emissão contínua só com estes temas, seria preciso uma licença de
+emissão (em Portugal, SPA/PassMúsica) e um servidor de streaming.
+
 ## Limites do GitHub Pages
 
 - Site publicado até 1 GB; banda flexível de 100 GB/mês.
