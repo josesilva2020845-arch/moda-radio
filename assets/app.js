@@ -23,7 +23,7 @@ const CANAIS = {
   // Outras estações portuguesas (emissão direta de cada estação).
   "comercial": {
     nome: "Rádio Comercial",
-    url: "https://stream-hls.bauermedia.pt/comercial.aac/playlist.m3u8",
+    url: "https://stream-icy.bauermedia.pt/comercial.mp3",
   },
   "rfm": {
     nome: "RFM",
@@ -56,6 +56,18 @@ const CANAIS = {
   "disco": {
     nome: "M80 Disco",
     url: "https://stream-icy.rayo.pt/m80disco.aac",
+  },
+  "antena1": {
+    nome: "Antena 1",
+    url: "https://streaming-live.rtp.pt/liveradio/antena180a/playlist.m3u8",
+  },
+  "antena3": {
+    nome: "Antena 3",
+    url: "https://streaming-live.rtp.pt/liveradio/antena380a/playlist.m3u8",
+  },
+  "oceano": {
+    nome: "RFM Oceano Pacífico",
+    url: "https://23543.live.streamtheworld.com/OCEANPACIFICAAC.aac",
   },
 };
 
@@ -110,6 +122,8 @@ $("ouvir").addEventListener("click", () => (aTocar ? parar() : tocar()));
 
 function selecionarCanal(codigo) {
   canalAtual = codigo;
+  try { localStorage.setItem("onda-retro-canal", codigo); } catch (e) {}
+  atualizarBotaoFavorito();
   document.querySelectorAll("[data-canal]").forEach((b) =>
     b.classList.toggle("ativo", b.dataset.canal === codigo));
   $("canal").textContent = CANAIS[codigo].nome;
@@ -157,8 +171,24 @@ $("rotacao").addEventListener("click", () => {
   }, MINUTOS_POR_DECADA * 60 * 1000);
 });
 
-$("volume").addEventListener("input", (e) => { audio.volume = e.target.value / 100; });
-audio.volume = 0.85;
+$("volume").addEventListener("input", (e) => {
+  audio.volume = e.target.value / 100;
+  try { localStorage.setItem("onda-retro-volume", e.target.value); } catch (err) {}
+});
+try {
+  const volGuardado = localStorage.getItem("onda-retro-volume");
+  if (volGuardado) $("volume").value = volGuardado;
+  const canalGuardado = localStorage.getItem("onda-retro-canal");
+  if (canalGuardado && CANAIS[canalGuardado]) {
+    canalAtual = canalGuardado;
+    $("canal").textContent = CANAIS[canalGuardado].nome;
+    document.querySelectorAll("[data-canal]").forEach((b) =>
+      b.classList.toggle("ativo", b.dataset.canal === canalGuardado));
+    mostrarEstado("Última estação: " + CANAIS[canalGuardado].nome +
+                  ". Carrega em ouvir.");
+  }
+} catch (e) {}
+audio.volume = $("volume").value / 100;
 audio.addEventListener("playing", () => {
   if (aTocar) mostrarEstado("A tocar em direto · " + CANAIS[canalAtual].nome);
 });
@@ -230,4 +260,80 @@ function tocarYoutube(ano) {
 
 document.querySelectorAll("[data-ano]").forEach((botao) => {
   botao.addEventListener("click", () => tocarYoutube(botao.dataset.ano));
+});
+
+// Favoritos guardados no telemóvel.
+function lerFavoritos() {
+  try { return JSON.parse(localStorage.getItem("onda-retro-favoritos")) || []; }
+  catch (e) { return []; }
+}
+function atualizarBotaoFavorito() {
+  const favs = lerFavoritos();
+  $("favorito").textContent = favs.includes(canalAtual)
+    ? "⭐ Nos favoritos (toca para tirar)"
+    : "⭐ Guardar nos favoritos";
+  const caixa = $("favoritos");
+  caixa.innerHTML = "";
+  caixa.hidden = favs.length === 0;
+  favs.forEach((codigo) => {
+    if (!CANAIS[codigo]) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "⭐ " + CANAIS[codigo].nome;
+    b.addEventListener("click", () => { pararRotacao(); selecionarCanal(codigo); });
+    caixa.appendChild(b);
+  });
+}
+$("favorito").addEventListener("click", () => {
+  let favs = lerFavoritos();
+  favs = favs.includes(canalAtual)
+    ? favs.filter((c) => c !== canalAtual)
+    : [...favs, canalAtual];
+  try { localStorage.setItem("onda-retro-favoritos", JSON.stringify(favs)); } catch (e) {}
+  atualizarBotaoFavorito();
+});
+atualizarBotaoFavorito();
+
+// Procurar estação pelo nome.
+$("procurar").addEventListener("input", (e) => {
+  const termo = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".grelha-estacoes button").forEach((b) => {
+    b.style.display = b.textContent.toLowerCase().includes(termo) ? "" : "none";
+  });
+});
+
+// Temporizador para desligar sozinho.
+let temporizadorSono = null;
+document.querySelectorAll("[data-minutos]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    document.querySelectorAll("[data-minutos]").forEach((b) =>
+      b.classList.toggle("ativo", b === botao && botao.dataset.minutos !== "0"));
+    if (temporizadorSono) clearTimeout(temporizadorSono);
+    const minutos = Number(botao.dataset.minutos);
+    if (!minutos) { mostrarEstado("Temporizador desligado."); return; }
+    mostrarEstado("A rádio desliga sozinha daqui a " + minutos + " minutos. 🌙");
+    temporizadorSono = setTimeout(() => {
+      if (aTocar) parar();
+      if (leitorYT && leitorYT.pauseVideo) leitorYT.pauseVideo();
+      document.querySelectorAll("[data-minutos]").forEach((b) =>
+        b.classList.remove("ativo"));
+      mostrarEstado("Temporizador: rádio desligada. Boa noite! 🌙");
+    }, minutos * 60 * 1000);
+  });
+});
+
+// Partilhar a rádio.
+$("partilhar").addEventListener("click", async () => {
+  const dados = {
+    title: "Rádio Onda Retro",
+    text: "Ouve os êxitos dos anos 70, 80 e 90 em direto:",
+    url: location.href,
+  };
+  try {
+    if (navigator.share) await navigator.share(dados);
+    else {
+      await navigator.clipboard.writeText(location.href);
+      mostrarEstado("Link copiado — cola onde quiseres partilhar.");
+    }
+  } catch (e) { /* partilha cancelada */ }
 });
