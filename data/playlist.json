@@ -1,18 +1,12 @@
 {
-  "inicio": "2027-01-01T00:00:00+00:00",
-  "gerado_em": "01/01/2027 às 13:23 (Lisboa)",
+  "inicio": "2027-01-02T00:00:00+00:00",
+  "gerado_em": "02/01/2027 às 11:56 (Lisboa)",
   "faixas": [
     {
       "titulo": "Digital Lemonade",
       "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
       "duracao": 180
-    },
-    {
-      "titulo": "Sneaky Snitch",
-      "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
-      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
-      "duracao": 136
     },
     {
       "titulo": "Aces High",
@@ -27,22 +21,28 @@
       "duracao": 80
     },
     {
+      "titulo": "Sneaky Snitch",
+      "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
+      "duracao": 136
+    },
+    {
       "titulo": "Monkeys Spinning Monkeys",
       "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
       "duracao": 125
     },
     {
-      "titulo": "Fluffing a Duck",
-      "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
-      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
-      "duracao": 67
-    },
-    {
       "titulo": "Carefree",
       "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
       "duracao": 205
+    },
+    {
+      "titulo": "Fluffing a Duck",
+      "artista": "Kevin MacLeod (incompetech.com) · CC BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3",
+      "duracao": 67
     },
     {
       "titulo": "Breaktime",
